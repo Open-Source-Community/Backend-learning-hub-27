@@ -134,7 +134,7 @@ my_mobile_updates:Partial<LostItem>)
 
     if(my_mobile_updates.status!==undefined)
          {my_mobile.status = my_mobile_updates.status}
-    if(my_mobile_updates.status!==undefined)
+    if(my_mobile_updates.description!==undefined)
         {my_mobile.description = my_mobile_updates.description}
 }
 
