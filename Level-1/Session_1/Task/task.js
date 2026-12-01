@@ -5,8 +5,10 @@
  * has lost his way because his GPS stopped working.
  * Help Khaled deliver the pizza before it turns into a frisbee!
  */
+
 /*Ahmed wants a pizza at night with pepperoni flavor and pepper.The delivery guy is lost and the hunger level is high.
-Ahmed gave him a tip and an extra pound other than the 85(price).Finally,he is delivering to Ahmed.*/
+Ahmed gave him a tip and an extra pound other than the 85(price).Finally,he is delivering to Ahmed.*/ 
+
 // ==========================================
 // 1️⃣ Values & Variables
 // ==========================================
