@@ -1,10 +1,14 @@
 import { Request, Response } from "express";
+import { Treasure } from "../models/treasure.model";
 
 export const getAllTreasures = async (req: Request, res: Response): Promise<Response> => {
   // TODO: read optional req.query.category
   // TODO: build filter; Treasure.find(filter)
   // TODO: 200 { message, treasures }
-  throw new Error("Not implemented");
+  const category = req.query.category
+  const treasures = await Treasure.find({category:category});
+  return res.status(200).json({message:"Treasures fetched successfully",treasures})
+  
 };
 
 export const createTreasure = async (req: Request, res: Response): Promise<Response> => {
@@ -12,7 +16,20 @@ export const createTreasure = async (req: Request, res: Response): Promise<Respo
   // TODO: Treasure.create(...)
   // TODO: 201 { message, treasure }
   // TODO: wrap in try/catch -> 500
-  throw new Error("Not implemented");
+  try
+  { 
+      const {name,category,value,description} = req.body;
+      const treasure = await Treasure.create({
+      name:name,
+      category,
+      value:value,
+      description:description //equals to description
+       })
+    return res.status(201).json({message:"Created successfully",treasure})
+  } catch(error)
+  {
+     return res.status(500).json({message:"Server Error"})
+  }
 };
 
 // BONUS

@@ -13,4 +13,26 @@ export interface ITreasure extends Document {
 //   value:       Number, required
 //   description: String, optional
 
-export const Treasure = mongoose.model<ITreasure>("Treasure", /* treasureSchema */ new mongoose.Schema({}));
+// In mongoose Number and String.the first letter is capital
+const treasureSchema = new mongoose.Schema({
+  name:{
+      type:String,
+      required:true 
+
+  },
+  category:{
+      type:String,
+      required:true
+  },
+   
+   value:{
+      type:Number,
+      required:true
+    },
+   description :{type:String}
+   //if you don't won't to write required and unique and these words
+   //write name:String without any {}
+
+})
+
+export const Treasure = mongoose.model<ITreasure>("Treasure",  treasureSchema);

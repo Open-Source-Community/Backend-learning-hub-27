@@ -1,5 +1,7 @@
 import { Request, Response } from "express";
-
+import { User } from "../models/user.model";
+import bcrypt from "bcrypt";
+import { generateToken } from "../utils/token";
 export const register = async (req: Request, res: Response): Promise<Response> => {
   // TODO: read name, email, password from req.body
   // TODO: missing fields -> 400
@@ -8,7 +10,31 @@ export const register = async (req: Request, res: Response): Promise<Response> =
   // TODO: User.create(...)
   // TODO: 201 { message: "User registered successfully" }
   // TODO: wrap in try/catch -> 500
-  throw new Error("Not implemented");
+  try
+  {
+      const{name,email,password} = req.body;
+      if (!name || !email ||!password )
+      {
+        return res.status(400).json({message:"missing fields"})
+      }
+      const user = await User.findOne({email:email});
+
+      if (user)
+         return res.status(400).json({message:"This email is already exists"})
+
+      const password_with_hash = await bcrypt.hash(password,10);
+      await User.create({
+      name:name,
+      email, //equals to email:email
+      password:password_with_hash
+      })
+    return res.status(201).json({message:"User registered successfully"})
+ }
+    catch(err)
+    {
+       return res.status(500).json({message:"Server Errro"})
+    }
+   
 };
 
 export const login = async (req: Request, res: Response): Promise<Response> => {
@@ -18,5 +44,25 @@ export const login = async (req: Request, res: Response): Promise<Response> => {
   // TODO: generateToken({ id, email, role })
   // TODO: 200 { token }
   // TODO: wrap in try/catch -> 500
-  throw new Error("Not implemented");
+  try
+  {const email = req.body.email;//const {email,password} = req.body
+  const password = req.body.password;
+  if ( !email || !password)
+        return res.status(400).json({message:"All fields are required"})
+
+  const oldUser = await User.findOne({email:email})
+  if(!oldUser)
+  {
+    return res.status(401).json({message:"Invalid credentials"})
+  }
+  const valid_pass = await bcrypt.compare(password,oldUser.password)
+  if(!valid_pass){
+    return res.status(401).json({message:"Invalid credentials"})
+  }
+  const token = generateToken({id:oldUser.id,email:oldUser.email,role:oldUser.role})
+
+  return res.status(200).json({token});
+}catch(e){
+  return res.status(500).json({message:"Server Error"})
+}
 };
