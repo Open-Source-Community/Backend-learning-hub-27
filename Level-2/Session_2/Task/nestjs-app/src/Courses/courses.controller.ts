@@ -31,4 +31,13 @@ export class CoursesController {
         return { message : "updated sucessfu;y"};
     }
 
+    @Get()
+    public getCourseByTitle(@Query('search') search : string ){
+        const course = this.courses.find(t => t.title === search);
+        if(!course){
+            throw new NotFoundException;
+        }
+        return course;
+    }
+
 }
