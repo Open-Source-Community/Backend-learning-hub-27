@@ -1,4 +1,4 @@
-import { Body, Controller, Get, NotFoundException, Param, ParseIntPipe, Patch, Post } from "@nestjs/common";
+import { Body, Controller, Get, NotFoundException, Param, ParseIntPipe, Patch, Post, Query } from "@nestjs/common";
 import { CreateCourseDto } from "./dtos/Create-Course-Dto.js";
 import { updateCourseDto } from "./dtos/Update-Course-Dto.js";
 
