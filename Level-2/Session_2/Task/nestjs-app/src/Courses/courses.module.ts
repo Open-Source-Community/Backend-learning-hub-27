@@ -7,6 +7,3 @@ import { CoursesService } from "./courses.service.js";
     providers : [CoursesService]
 })
 export class CoursesModule {}
-
-
-

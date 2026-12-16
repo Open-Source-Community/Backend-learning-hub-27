@@ -1,9 +1,11 @@
 import { Body, Controller, Delete, Get, NotFoundException, Param, ParseIntPipe, Post } from "@nestjs/common"; 
 import { CreateLessonDto } from "./dtos/Create-Lesson-Dto.js";
 import { NotFoundError } from "rxjs";
+import { LessonsService } from "./lessons.service.js";
 
 @Controller()
 export class leassonsController {
+    constructor(private readonly lessonsservice : LessonsService) {}
     /*
     PATCH /courses/:courseId/lessons/reorder Change the order of lessons within a course``
     */
@@ -13,28 +15,16 @@ export class leassonsController {
     public addLesson(
         @Param("courseId", ParseIntPipe) courseId : number,
         @Body() body:CreateLessonDto){
-        this.lessons.push({...body, courseId});
-        return { message : "lesson added successfully" };
+            return this.lessonsservice.addLesson(courseId, body);
     }
 
     @Get("/courses/:courseId/lessons")
     public getAllLessons(@Param("courseId", ParseIntPipe) courseId : number){
-        const lessons = this.lessons.find(l => l.courseId === courseId);
-        if(!lessons){
-            throw new NotFoundException;
-        }
-        return lessons;
+        return this.lessonsservice.getAllLessons(courseId);
     }
 
     @Delete("/lessons/:id")
     public deleteLesson(@Param("id", ParseIntPipe) id : number){
-        const lesson = this.lessons.find(l => l.id === id);
-        if(!lesson){
-            throw new NotFoundException;
-        }
-        return { message : "deleted successfully"};
+        return this.lessonsservice.deleteLesson(id);
     }
-
-    
-
 }
