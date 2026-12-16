@@ -1,43 +1,31 @@
 import { Body, Controller, Get, NotFoundException, Param, ParseIntPipe, Patch, Post, Query } from "@nestjs/common";
 import { CreateCourseDto } from "./dtos/Create-Course-Dto.js";
 import { updateCourseDto } from "./dtos/Update-Course-Dto.js";
+import { CoursesService } from "./courses.service.js";
 
 @Controller("/courses")
 export class CoursesController {
-    private courses :CreateCourseDto [] = []
+    constructor(private readonly courseservice : CoursesService) {}
 
     @Post()
     public createCourse(@Body() body:CreateCourseDto){
-        this.courses.push(body);
-        return { message : "created sucessfu;y"};
+        this.courseservice.createNewCourse(body);
+        return { message : "created sucessfully"};
     }
 
     @Get('/:id')
     public getCourse(@Param("id", ParseIntPipe) id :number){
-        const course = this.courses.find(c => c.id === id);
-        if(!course){
-            throw new NotFoundException;
-        }
-        return course;
+        return this.courseservice.getCourseById(id);
     }
 
     @Patch("/:id")
     public updateCourse(@Param("id" , ParseIntPipe) id:number, @Body() body : updateCourseDto){
-        const course = this.courses.find(c => c.id === id);
-        if(!course){
-            throw new NotFoundException;
-        }
-        console.log(body);
-        return { message : "updated sucessfu;y"};
+        return this.courseservice.updateCourse(id, body);
     }
 
     @Get()
     public getCourseByTitle(@Query('search') search : string ){
-        const course = this.courses.find(t => t.title === search);
-        if(!course){
-            throw new NotFoundException;
-        }
-        return course;
+        return this.courseservice.getCourseByTitle(search);
     }
 
 }
