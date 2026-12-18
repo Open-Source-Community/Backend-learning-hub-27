@@ -24,12 +24,13 @@ export class CoursesService {
         if(!course){
             throw new NotFoundException;
         }
-        console.log(body);
+        Object.assign(course,body);
         return { message : "updated sucessfu;y"};
     }
 
     public getCourseByTitle(search : string ){
-        const course = this.courses.find(t => t.title === search);
+        const term = search.trim().toLowerCase();
+        const course = this.courses.filter(c => c.title.toLowerCase().includes(term));
         if(!course){
             throw new NotFoundException;
         }

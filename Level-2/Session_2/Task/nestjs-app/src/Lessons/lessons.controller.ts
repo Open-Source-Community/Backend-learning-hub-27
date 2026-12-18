@@ -6,9 +6,7 @@ import { LessonsService } from "./lessons.service.js";
 @Controller()
 export class leassonsController {
     constructor(private readonly lessonsservice : LessonsService) {}
-    /*
-    PATCH /courses/:courseId/lessons/reorder Change the order of lessons within a course``
-    */
+
     private lessons: CreateLessonDto []= [];
 
     @Post("/courses/:courseId/lessons")
