@@ -8,7 +8,12 @@ export class CoursesService {
     private courses :CreateCourseDto [] = []
 
     public createNewCourse(body:CreateCourseDto){
-        this.courses.push(body);
+        const course = {
+            ...body, 
+            id: this.courses.length +1
+        }; 
+        this.courses.push(course);
+        return course;
     }
 
     public getCourseById(id :number){
